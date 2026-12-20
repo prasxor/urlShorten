@@ -1,0 +1,19 @@
+const express = require("express");
+const { connectMongoDb } = require("./connection");
+const { connection } = require("mongoose");
+
+const app = express();
+const PORT = 8000;
+
+// connection
+connectMongoDb('mongodb://127.0.0.1:27017/urlshorten')
+.then(()=> {
+    console.log("mongodb is connected");
+})
+.catch((err)=>{
+    console.log("mongodb is not connected error: ", err);
+})
+
+
+
+app.listen(PORT, () => console.log(`server started on port no ${PORT}`));
