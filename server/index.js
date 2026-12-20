@@ -2,6 +2,9 @@ const express = require("express");
 const { connectMongoDb } = require("./connection");
 const { connection } = require("mongoose");
 
+// routes 
+const urlRouter = require('./routes/url')
+
 const app = express();
 const PORT = 8000;
 
@@ -14,6 +17,8 @@ connectMongoDb('mongodb://127.0.0.1:27017/urlshorten')
     console.log("mongodb is not connected error: ", err);
 })
 
+
+app.use('/',urlRouter)
 
 
 app.listen(PORT, () => console.log(`server started on port no ${PORT}`));
