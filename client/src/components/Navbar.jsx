@@ -1,7 +1,7 @@
 
 const Navbar = () => {
   return (
-    <div className="border flex w-screen h-15 items-center justify-items-start">
+    <div className="border flex w-screen h-20 items-center justify-items-start text-amber-50">
       <div className="border h-full flex items-center justify-center w-[10%]">
         ShortURL
       </div>
@@ -11,6 +11,9 @@ const Navbar = () => {
           <li>All Links</li>
           <li>Analytics</li>
         </ul>
+      </div>
+       <div className="border h-full flex items-center justify-center w-[10%]">
+        theme
       </div>
     </div>
   );
