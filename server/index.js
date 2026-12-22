@@ -17,6 +17,8 @@ connectMongoDb('mongodb://127.0.0.1:27017/urlshorten')
     console.log("mongodb is not connected error: ", err);
 })
 
+// middleware 
+app.use(express.json())
 
 app.use('/',urlRouter)
 

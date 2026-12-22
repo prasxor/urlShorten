@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const urlSchema = new mongoose.Schema(
   {
-    originalUrl: {
+    redirectUrl: {
       type: String,
       required: true,
     },
@@ -10,9 +10,7 @@ const urlSchema = new mongoose.Schema(
       type: String,
       required: true,
       index: true,
-    },
-    redirectUrl: {
-      type: String,
+      unique: true
     },
     visitedHistory: [{ timestamp: { type: Number } }],
   },
