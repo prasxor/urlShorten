@@ -27,22 +27,34 @@ const Form = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        type="url"
-        value={url}
-        onChange={(e) => setUrl(e.target.value)}
-        placeholder="https://example.com"
-        className="border rounded px-3 py-2"
-      />
-      <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">Shorten URL</button>
+    <form
+      onSubmit={handleSubmit}
+      className="flex gap-2 border rounded-2xl w-full h-full flex-col"
+    >
+      <div className="flex flex-row gap-2 border rounded-2xl w-full h-17">
+        <input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://example.com"
+          className="border rounded px-3 py-2 w-[80%]"
+        />
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-4 py-5 rounded-2xl w-50"
+        >
+          Shorten URL
+        </button>
+      </div>
 
-      {error && <p className="text-red-500">{error}</p>}
-      {shortId && (
-        <p className="text-green-600">
-            short url : http://localhost:8000/{shortId}
-        </p>
-      )}
+      <div className="flex gap-2 border rounded-2xl w-full h-17 flex-col items-start py-5 justify-center">
+        {error && <p className="text-red-500">{error}</p>}
+        {shortId && (
+          <p className="text-amber-50">
+            🟢 Short URL Generated: <span>http://localhost:8000/{shortId}</span>
+          </p>
+        )}
+      </div>
     </form>
   );
 };
