@@ -83,7 +83,7 @@ const Form = () => {
             </span>
 
             <div className="flex flex-1 min-w-0 items-center justify-between gap-3 border border-[#344258] bg-[#0D131E] rounded-xl px-4 py-2">
-              <span className="truncate font-semibold">
+              <span className="truncate font-semibold text-green-500">
                 {shortId
                   ? `http://localhost:8000/${shortId}`
                   : "Your shortened URL"}
@@ -101,6 +101,15 @@ const Form = () => {
                 ) : (
                   <Copy size={20} className="text-[#B0BDD0]" />
                 )}
+                <span
+                  className="absolute bottom-full left-1/2
+    -translate-x-1/2 mb-2 px-3 py-1.5
+    bg-[#2B3B52] text-white text-xs rounded-lg
+    whitespace-nowrap opacity-0 group-hover:opacity-100
+    transition-opacity duration-150 pointer-events-none"
+                >
+                  {copied ? "Copied!" : "Copy URL"}
+                </span>
               </button>
             </div>
           </>
