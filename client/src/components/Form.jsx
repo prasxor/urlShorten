@@ -1,16 +1,12 @@
 import { useState } from "react";
-import {
-  Link2,
-  ArrowRight,
-  Copy,
-  CircleCheck,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Link2, ArrowRight, Copy, CircleCheck, Check } from "lucide-react";
 
 const Form = () => {
   const [url, setUrl] = useState("");
   const [shortId, setShortId] = useState(null);
   const [error, setError] = useState(null);
+
+  const [copied, setCopied] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -30,6 +26,19 @@ const Form = () => {
       setUrl("");
     } catch (err) {
       setError(err.message);
+    }
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(`http://localhost:8000/${shortId}`);
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
     }
   }
 
@@ -80,8 +89,18 @@ const Form = () => {
                   : "Your shortened URL"}
               </span>
 
-              <button type="button" className="shrink-0">
-                <Copy size={20} />
+              <button
+                type="button"
+                onClick={handleCopy}
+                disabled={!shortId}
+                title={copied ? "Copied!" : "Copy URL"}
+                className="shrink-0 cursor-pointer transition-colors"
+              >
+                {copied ? (
+                  <Check size={20} className="text-[#65E5AE]" />
+                ) : (
+                  <Copy size={20} className="text-[#B0BDD0]" />
+                )}
               </button>
             </div>
           </>
