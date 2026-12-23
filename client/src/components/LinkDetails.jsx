@@ -1,71 +1,107 @@
 
+import {
+  Info,
+  Link2,
+  Copy,
+  FileText,
+  MousePointer2,
+  Clock,
+} from "lucide-react";
+
 const LinkDetails = () => {
   return (
-    <section className="bg-[#151D2B] border border-[#344258] rounded-2xl h-full">
+    <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl p-6 gap-5 overflow-hidden">
 
-      <div className="flex items-center justify-between p-6 border-b border-[#344258]">
-        <h2 className="text-xl font-semibold">Link Details</h2>
-        <span className="text-[#B0BDD0]">↗</span>
+      <div className="flex items-center justify-between shrink-0">
+        <div className="flex items-center gap-3">
+          <Info size={26} className="text-[#B0BDD0]" />
+          <h2 className="text-xl font-semibold">
+            Link Details
+          </h2>
+        </div>
+
+        <span className="bg-[#1C2636] px-3 py-2 rounded-xl text-xs">
+          ID: zRAE1bUn
+        </span>
       </div>
 
-      <div className="p-6 flex flex-col gap-6">
+      {/* Short URL */}
+      <div className="shrink-0">
+        <p className="text-sm mb-2">Short URL</p>
 
-        <div>
-          <p className="text-[#B0BDD0] text-sm mb-2">
-            Short URL
-          </p>
+        <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
+          <Link2 size={18} className="shrink-0" />
 
-          <div className="flex items-center justify-between gap-3 bg-[#0D131E] border border-[#344258] rounded-xl p-3">
-            <span className="text-[#60A5FA] text-sm break-all">
-              localhost:8000/zRAE1bUn
-            </span>
-            <button className="text-[#B0BDD0] text-sm">
-              Copy
-            </button>
-          </div>
+          <span className="flex-1 truncate text-sm">
+            http://localhost:8000/zRAE1bUn
+          </span>
+
+          <Copy size={18} className="shrink-0" />
         </div>
+      </div>
 
-        <div>
-          <p className="text-[#B0BDD0] text-sm mb-2">
-            Original URL
-          </p>
-          <div className="bg-[#0D131E] border border-[#344258] rounded-xl p-3">
+      {/* Original URL */}
+      <div className="shrink-0">
+        <p className="text-sm mb-2">Original URL</p>
+
+        <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
+          <Link2 size={18} />
+
+          <span className="flex-1 truncate">
             https://facebook.in
+          </span>
+
+          <Copy size={18} />
+        </div>
+      </div>
+
+      {/* Metadata */}
+      <div className="grid grid-cols-[1.4fr_1fr] gap-4 shrink-0">
+
+        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-4 rounded-xl min-w-0">
+          <FileText size={24} className="shrink-0 text-[#B0BDD0]" />
+
+          <div className="min-w-0">
+            <p className="text-xs text-[#B0BDD0]">
+              Document ID
+            </p>
+            <p className="text-xs break-all mt-1">
+              6b2a78a48913ad30eb7d4ad2
+            </p>
           </div>
         </div>
 
-        <div>
-          <p className="text-[#B0BDD0] text-sm mb-2">
-            Document ID
-          </p>
-          <p className="font-mono text-sm break-all">
-            6b2a78a48913ad30eb7d4ad2
-          </p>
-        </div>
+        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-4 rounded-xl">
+          <MousePointer2 size={24} className="text-[#B0BDD0]" />
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-[#1C2636] rounded-xl p-4">
-            <p className="text-[#B0BDD0] text-sm">Short ID</p>
-            <p className="font-semibold mt-2">zRAE1bUn</p>
-          </div>
-
-          <div className="bg-[#1C2636] rounded-xl p-4">
-            <p className="text-[#B0BDD0] text-sm">Total Visits</p>
-            <p className="font-semibold text-[#60A5FA] mt-2">1</p>
+          <div>
+            <p className="text-xs text-[#B0BDD0]">
+              Total Visits
+            </p>
+            <p className="font-bold mt-1">1</p>
           </div>
         </div>
 
-        <div className="border-t border-[#344258] pt-5">
-          <h3 className="font-semibold mb-4">
-            Visit History
-          </h3>
+      </div>
 
-          <div className="flex items-center justify-between gap-3 py-3 border-b border-[#344258] text-sm">
-            <span className="text-[#B0BDD0]">Visit #1</span>
-            <span>Dec 22, 2026</span>
-          </div>
+      {/* Visit History */}
+      <div className="flex-1 min-h-0 flex flex-col border-t border-[#344258] pt-5">
+
+        <div className="flex items-center gap-3 shrink-0 mb-3">
+          <Clock size={23} className="text-[#B0BDD0]" />
+          <h3 className="font-semibold">Visit History</h3>
         </div>
 
+        <div className="flex-1 min-h-0 overflow-y-auto">
+
+          <div className="flex items-center gap-4 py-4 border-b border-[#344258]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" />
+            <span className="text-sm">1797946297356</span>
+          </div>
+
+          {/* Render visitedHistory here */}
+
+        </div>
       </div>
 
     </section>

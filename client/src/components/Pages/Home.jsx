@@ -6,36 +6,46 @@ import LinkDetails from "../LinkDetails";
 
 const Home = () => {
   return (
-    <main className="min-h-screen bg-[#0D131E] text-[#F5F7FA] px-10 py-10">
+    <main className="flex-1 min-h-0 flex flex-col px-12 pt-8 pb-10 gap-8 overflow-hidden">
 
-      <div className="max-w-[1800px] mx-auto">
+      {/* Heading */}
+      <div className="shrink-0">
+        <h1 className="text-4xl font-bold tracking-tight">
+          Shorten, Manage & Track URLs
+        </h1>
 
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight">
-            Shorten, Manage & Track URLs
-          </h1>
+        <p className="text-[#B0BDD0] text-lg mt-3">
+          Create short links, view details, and track every
+          visit — all in one place.
+        </p>
+      </div>
 
-          <p className="text-[#B0BDD0] text-lg mt-3">
-            Create short links, view details, and track every
-            visit — all in one place.
-          </p>
+      {/* Main Dashboard */}
+      <div className="grid grid-cols-[1.8fr_1fr] gap-6 flex-1 min-h-0">
+
+        {/* Left Column */}
+        <div className="flex flex-col gap-5 min-h-0 min-w-0">
+
+          <div className="shrink-0">
+            <Form />
+          </div>
+
+          <div className="shrink-0">
+            <Stats />
+          </div>
+
+          <div className="flex-1 min-h-0">
+            <Links />
+          </div>
+
         </div>
 
-        <div className="mb-6">
-          <Form />
-        </div>
-
-        <div className="mb-6">
-          <Stats />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-6 items-start">
-          <Links />
+        {/* Right Column */}
+        <div className="min-h-0 min-w-0">
           <LinkDetails />
         </div>
 
       </div>
-
     </main>
   );
 };

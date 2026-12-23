@@ -1,15 +1,14 @@
-import './App.css'
-import Navbar from './components/Navbar'
-import Home from './components/Pages/Home'
+
+import Navbar from "./components/Navbar";
+import Home from "./components/pages/Home";
 
 function App() {
-
   return (
-    <div className='bg-[#0D131E] h-screen w-screen'>
-    <Navbar/>
-    <Home/>
+    <div className="h-dvh w-full overflow-hidden flex flex-col bg-[#0D131E] text-[#F5F7FA]">
+      <Navbar />
+      <Home />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
