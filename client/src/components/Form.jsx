@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link2, ArrowRight, Copy, CircleCheck, Check } from "lucide-react";
 
-const Form = () => {
+const Form = ({fetchLinks}) => {
   const [url, setUrl] = useState("");
   const [shortId, setShortId] = useState(null);
   const [error, setError] = useState(null);
@@ -24,6 +24,9 @@ const Form = () => {
 
       setShortId(data.id);
       setUrl("");
+
+      await fetchLinks();
+      console.log(typeof fetchLinks);
     } catch (err) {
       setError(err.message);
     }

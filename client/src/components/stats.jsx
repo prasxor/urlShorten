@@ -5,7 +5,14 @@ import {
   Star,
 } from "lucide-react";
 
-const Stats = () => {
+const Stats = ({links}) => {
+const totalLinks = links.length;
+
+const totalVisits = links.reduce(
+    (total,link) => total + link.visitedHistory.length,
+    0
+)
+
   return (
     <div className="grid grid-cols-3 gap-5">
 
@@ -18,7 +25,7 @@ const Stats = () => {
           <p className="text-sm text-[#B0BDD0]">
             Total Links
           </p>
-          <h2 className="text-3xl font-bold mt-1">24</h2>
+          <h2 className="text-3xl font-bold mt-1">{totalLinks}</h2>
         </div>
       </div>
 
@@ -31,7 +38,7 @@ const Stats = () => {
           <p className="text-sm text-[#B0BDD0]">
             Total Visits
           </p>
-          <h2 className="text-3xl font-bold mt-1">1,248</h2>
+          <h2 className="text-3xl font-bold mt-1">{totalVisits}</h2>
         </div>
       </div>
 

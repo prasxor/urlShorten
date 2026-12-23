@@ -4,7 +4,7 @@ import Stats from "../Stats";
 import Links from "../Links";
 import LinkDetails from "../LinkDetails";
 
-const Home = () => {
+const Home = ({links,fetchLinks}) => {
   return (
     <main className="flex-1 min-h-0 flex flex-col px-12 pt-8 pb-10 gap-8 overflow-hidden">
 
@@ -27,15 +27,15 @@ const Home = () => {
         <div className="flex flex-col gap-5 min-h-0 min-w-0">
 
           <div className="shrink-0">
-            <Form />
+            <Form fetchLinks={fetchLinks}/>
           </div>
 
           <div className="shrink-0">
-            <Stats />
+            <Stats links={links}/>
           </div>
 
           <div className="flex-1 min-h-0">
-            <Links />
+            <Links links={links}/>
           </div>
 
         </div>
