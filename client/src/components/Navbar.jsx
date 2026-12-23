@@ -1,21 +1,35 @@
 
 const Navbar = () => {
   return (
-    <div className="border flex w-screen h-20 items-center justify-items-start text-amber-50">
-      <div className="border h-full flex items-center justify-center w-[10%]">
-        ShortURL
+    <nav className="h-20 w-full bg-[#151D2B] border-b border-[#344258] px-10 flex items-center justify-between">
+
+      <div className="flex items-center gap-3">
+        <div className="bg-[#0866FF] w-10 h-10 rounded-xl flex items-center justify-center text-white text-2xl">
+          ↗
+        </div>
+
+        <h1 className="text-[#F5F7FA] text-2xl font-bold">
+          Short<span className="text-[#60A5FA]">URL</span>
+        </h1>
       </div>
-      <div className="flex border-amber-400 border h-full items-center justify-center w-[80%]">
-        <ul className="flex gap-5">
-          <li>Dashboard</li>
-          <li>All Links</li>
-          <li>Analytics</li>
-        </ul>
+
+      <ul className="flex items-center gap-10 text-[#B0BDD0] font-medium">
+        <li className="text-[#60A5FA] cursor-pointer">
+          Dashboard
+        </li>
+        <li className="hover:text-white cursor-pointer">
+          All Links
+        </li>
+        <li className="hover:text-white cursor-pointer">
+          Analytics
+        </li>
+      </ul>
+
+      <div className="w-10 h-10 rounded-xl border border-[#344258] flex items-center justify-center text-[#B0BDD0]">
+        ☾
       </div>
-       <div className="border h-full flex items-center justify-center w-[10%]">
-        theme
-      </div>
-    </div>
+
+    </nav>
   );
 };
 
