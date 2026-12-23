@@ -13,6 +13,10 @@ const totalVisits = links.reduce(
     0
 )
 
+const mostVisited = links.reduce((max,link)=>{
+    return link.visitedHistory.length > max.visitedHistory.length ? link : max;
+}, links[0])
+
   return (
     <div className="grid grid-cols-3 gap-5">
 
@@ -52,7 +56,7 @@ const totalVisits = links.reduce(
             Most Visited
           </p>
           <h2 className="text-2xl font-bold mt-1 truncate">
-            aB3xK
+            {mostVisited}
           </h2>
         </div>
       </div>
