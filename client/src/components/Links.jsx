@@ -27,7 +27,7 @@ const Links = ({ links }) => {
             <tr className="text-[#B0BDD0]">
               <th className="p-4 font-medium w-5">#</th>
               <th className="p-4 font-medium w-30">Short URL</th>
-              <th className="p-4 font-medium w-150 overflow-hidden flex-wrap h-auto">Original URL</th>
+              <th className="p-4 font-medium overflow-hidden flex-wrap w-120">Original URL</th>
               <th className="p-4 font-medium">Visits</th>
               <th className="p-4 font-medium">Created</th>
               <th className="p-4 font-medium">Actions</th>
@@ -46,7 +46,7 @@ const Links = ({ links }) => {
                   </div>
                 </td>
 
-                <td className="p-4 h-max overflow-hidden flex flex-wrap wrap-break-word">{link.redirectUrl}</td>
+                <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">{link.redirectUrl}</td>
 
                 <td className="p-4 font-semibold">{link.visitedHistory.length}</td>
 
