@@ -1,6 +1,11 @@
-import { Link2, Search, Copy, History, Pencil } from "lucide-react";
+import { Link2, Search } from "lucide-react";
 
-const Links = ({ links }) => {
+const Links = (props) => {
+  console.log(props);
+  const {links,selectedId,setSelectedId} = props
+  console.log("setter", typeof setSelectedId);
+    console.log(typeof selectedId);
+console.log(typeof setSelectedId);
   return (
     <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl overflow-hidden">
       {/* Fixed Heading */}
@@ -27,17 +32,26 @@ const Links = ({ links }) => {
             <tr className="text-[#B0BDD0]">
               <th className="p-4 font-medium w-5">#</th>
               <th className="p-4 font-medium w-30">Short URL</th>
-              <th className="p-4 font-medium overflow-hidden flex-wrap w-120">Original URL</th>
+              <th className="p-4 font-medium overflow-hidden flex-wrap w-120">
+                Original URL
+              </th>
               <th className="p-4 font-medium  w-15 text-center">Visits</th>
               <th className="p-4 font-medium  w-25 text-center">Created</th>
-              {/* <th className="p-4 font-medium">Actions</th> */}
             </tr>
           </thead>
 
           <tbody>
             {links.map((link, index) => (
-              <tr key={index._id} className="bg-[#2B3B52] gap-4 rounded-2xl cursor-pointer hover:bg-[#1C2636] scroll-smooth">
-                <td className="p-4">{index+1}</td>
+              <tr
+                onClick={() => {setSelectedId(link._id)}}
+                key={link._id}
+                className={`bg-[#2B3B52] gap-4 rounded-2xl cursor-pointer transition-colors ${
+                  selectedId === link._id
+                    ? "bg-[#2B3B52]"
+                    : "hover:bg-[#1C2636]"
+                }`}
+              >
+                <td className="p-4">{index + 1}</td>
 
                 <td className="p-4">
                   <div className="flex items-center gap-3">
@@ -46,18 +60,17 @@ const Links = ({ links }) => {
                   </div>
                 </td>
 
-                <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">{link.redirectUrl}</td>
+                <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">
+                  {link.redirectUrl}
+                </td>
 
-                <td className="p-4 font-semibold  w-15 text-center">{link.visitedHistory.length}</td>
+                <td className="p-4 font-semibold  w-15 text-center">
+                  {link.visitedHistory.length}
+                </td>
 
-                <td className="p-4 whitespace-nowrap  w-25 text-center">{new Date(link.createdAt).toLocaleDateString()}</td>
-
-                {/* <td className="p-4">
-                  <div className="flex gap-4 text-[#B0BDD0]">
-                    <History size={18} />
-                    <Pencil size={18} />
-                  </div>
-                </td> */}
+                <td className="p-4 whitespace-nowrap  w-25 text-center">
+                  {new Date(link.createdAt).toLocaleDateString()}
+                </td>
               </tr>
             ))}
 
