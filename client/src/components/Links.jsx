@@ -22,21 +22,21 @@ const Links = ({ links }) => {
 
       {/* Scrollable Table */}
       <div className="flex-1 min-h-0 overflow-auto px-4 pb-4">
-        <table className="w-full table-fixed text-left text-sm">
-          <thead className="sticky top-0 z-10 bg-[#1C2636] bor">
+        <table className="w-full table-fixed text-left text-sm rounded-2xl">
+          <thead className="sticky top-0 z-10 bg-[#1C2636] rounded-2xl">
             <tr className="text-[#B0BDD0]">
               <th className="p-4 font-medium w-5">#</th>
               <th className="p-4 font-medium w-30">Short URL</th>
               <th className="p-4 font-medium overflow-hidden flex-wrap w-120">Original URL</th>
-              <th className="p-4 font-medium">Visits</th>
-              <th className="p-4 font-medium">Created</th>
-              <th className="p-4 font-medium">Actions</th>
+              <th className="p-4 font-medium  w-15 text-center">Visits</th>
+              <th className="p-4 font-medium  w-25 text-center">Created</th>
+              {/* <th className="p-4 font-medium">Actions</th> */}
             </tr>
           </thead>
 
           <tbody>
             {links.map((link, index) => (
-              <tr key={index._id} className="bg-[#2B3B52]">
+              <tr key={index._id} className="bg-[#2B3B52] gap-4 rounded-2xl cursor-pointer hover:bg-[#1C2636] scroll-smooth">
                 <td className="p-4">{index+1}</td>
 
                 <td className="p-4">
@@ -48,16 +48,16 @@ const Links = ({ links }) => {
 
                 <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">{link.redirectUrl}</td>
 
-                <td className="p-4 font-semibold">{link.visitedHistory.length}</td>
+                <td className="p-4 font-semibold  w-15 text-center">{link.visitedHistory.length}</td>
 
-                <td className="p-4 whitespace-nowrap">{new Date(link.createdAt).toLocaleDateString()}</td>
+                <td className="p-4 whitespace-nowrap  w-25 text-center">{new Date(link.createdAt).toLocaleDateString()}</td>
 
-                <td className="p-4">
+                {/* <td className="p-4">
                   <div className="flex gap-4 text-[#B0BDD0]">
                     <History size={18} />
                     <Pencil size={18} />
                   </div>
-                </td>
+                </td> */}
               </tr>
             ))}
 
