@@ -6,6 +6,12 @@ const Links = (props) => {
   console.log("setter", typeof setSelectedId);
   console.log(typeof selectedId);
   console.log(typeof setSelectedId);
+
+  function truncateUrl(url, start = 30, end = 15) {
+    if (url.length <= start + end + 3) return url;
+
+    return `${url.slice(0, start)}...${url.slice(-end)}`;
+  }
   return (
     <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl overflow-hidden">
       {/* Fixed Heading */}
@@ -64,8 +70,16 @@ const Links = (props) => {
                     </div>
                   </td>
 
-                  <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">
-                    {link.redirectUrl}
+                  <td className="p-4" title={link.redirectUrl}>
+                    <div className="flex min-w-0 items-center">
+                      <span className="min-w-0 truncate">
+                        {link.redirectUrl.slice(0, -15)}
+                      </span>
+
+                      <span className="shrink-0 whitespace-nowrap">
+                        {link.redirectUrl.slice(-15)}
+                      </span>
+                    </div>
                   </td>
 
                   <td className="p-4 font-semibold  w-15 text-center">
