@@ -7,15 +7,13 @@ import { useState } from "react";
 const Home = ({ links, fetchLinks }) => {
   const [selectedId, setSelectedId] = useState(null);
 
-  const selectedLink = links.find(
-    (link)=> link._id === selectedId
-  )
+  const selectedLink = links.find((link) => link._id === selectedId);
 
   console.log(typeof selectedId);
-console.log(typeof setSelectedId);
-console.log(typeof selectedLink);
-console.log("UPDATED HOME COMPONENT");
-console.log("Setter:", typeof setSelectedId);
+  console.log(typeof setSelectedId);
+  console.log(typeof selectedLink);
+  console.log("UPDATED HOME COMPONENT");
+  console.log("Setter:", typeof setSelectedId);
 
   return (
     <main className="flex-1 min-h-0 flex flex-col px-12 pt-8 pb-10 gap-8 overflow-hidden">
@@ -44,13 +42,17 @@ console.log("Setter:", typeof setSelectedId);
           </div>
 
           <div className="flex-1 min-h-0">
-            <Links links={links} selectedId={selectedId} setSelectedId={setSelectedId} />
+            <Links
+              links={links}
+              selectedId={selectedId}
+              setSelectedId={setSelectedId}
+            />
           </div>
         </div>
 
         {/* Right Column */}
         <div className="min-h-0 min-w-0">
-          <LinkDetails link={selectedLink}/>
+          <LinkDetails link={selectedLink} />
         </div>
       </div>
     </main>

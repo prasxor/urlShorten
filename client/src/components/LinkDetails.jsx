@@ -38,7 +38,9 @@ const LinkDetails = ({ link }) => {
         <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
           <Link2 size={18} className="shrink-0" />
 
-          <span className="flex-1 truncate text-sm">http://localhost:8000/{shortId}</span>
+          <span className="flex-1 truncate text-sm">
+            http://localhost:8000/{link.shortId}
+          </span>
 
           <Copy size={18} className="shrink-0" />
         </div>
@@ -86,9 +88,22 @@ const LinkDetails = ({ link }) => {
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto">
-          <div className="flex items-center gap-4 py-4 border-b border-[#344258]">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" />
-            <span className="text-sm">1797946297356</span>
+          <div className="flex flex-col items-center gap-4 py-4 border-b border-[#344258]">
+            {/* <span className="w-2.5 h-2.5 rounded-full flex flex-col bg-[#60A5FA]" /> */}
+            {link.visitedHistory.map((visit) => (
+              <div
+                key={visit._id}
+                className="flex w-full flex-col items-start gap-4 py-4 border-b border-[#344258]"
+              >
+                <div className="border w-full flex justify-start gap-3 items-center py-0 my-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" />
+                  <span className="text-sm">
+                    {new Date(visit.timestamp).toLocaleString()}
+                  </span>
+                </div>
+                <span className="text-sm">{link._id}</span>
+              </div>
+            ))}
           </div>
 
           {/* Render visitedHistory here */}
