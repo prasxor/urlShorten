@@ -5,6 +5,8 @@ import {
   FileText,
   MousePointer2,
   Clock,
+  MonitorSmartphone,
+  GlobeClock
 } from "lucide-react";
 
 const LinkDetails = ({ link }) => {
@@ -95,13 +97,17 @@ const LinkDetails = ({ link }) => {
                 key={visit._id}
                 className="flex w-full flex-col items-start gap-4 py-4 border-b border-[#344258]"
               >
-                <div className="border w-full flex justify-start gap-3 items-center py-0 my-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" />
+                <div className=" w-full flex justify-start gap-3 items-center py-0 my-0">
+                  {/* <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" /> */}
+                  <GlobeClock />
                   <span className="text-sm">
                     {new Date(visit.timestamp).toLocaleString()}
                   </span>
                 </div>
-                <span className="text-sm">{link._id}</span>
+                <div className=" w-full flex justify-start gap-3 items-center py-0 my-0">
+                  <MonitorSmartphone />
+                  <span className="text-sm">{link._id}</span>
+                </div>
               </div>
             ))}
           </div>
