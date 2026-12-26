@@ -6,18 +6,34 @@ import {
   MousePointer2,
   Clock,
   MonitorSmartphone,
-  GlobeClock
+  GlobeClock,
+  Check,
 } from "lucide-react";
+import { useState } from "react";
 
 const LinkDetails = ({ link }) => {
+  const [copied, setCopied] = useState(false);
+
   if (!link) {
     return (
       <>
-        <p>select a link to view its details</p>
+        {/* <p>select a link to view its details</p> */}
         {/* <p>`${console.log(link)}`</p> */}
       </>
       // console.log(link)
     );
+  }
+
+  async function handleCopy(text, type) {
+    try {
+      await navigator.clipboard.writeText(text);
+
+      setCopied(type);
+
+      setTimeout(() => setCopied(null), 2000);
+    } catch (err) {
+      console.error(err.message);
+    }
   }
 
   return (
@@ -44,7 +60,18 @@ const LinkDetails = ({ link }) => {
             http://localhost:8000/{link.shortId}
           </span>
 
-          <Copy size={18} className="shrink-0" />
+          <button
+            onClick={() =>
+              handleCopy(`http://localhost:8000/${link.shortId}`, "short")
+            }
+            className="cursor-pointer shrink-0"
+          >
+            {copied === "short" ? (
+              <Check size={18} className="text-[#65E5AE]" />
+            ) : (
+              <Copy size={18} />
+            )}
+          </button>
         </div>
       </div>
 
@@ -57,7 +84,16 @@ const LinkDetails = ({ link }) => {
 
           <span className="flex-1 truncate">{link.redirectUrl}</span>
 
-          <Copy size={18} />
+          <button
+            onClick={() => handleCopy(link.redirectUrl, "original")}
+            className="cursor-pointer shrink-0"
+          >
+            {copied === "original" ? (
+              <Check size={18} className="text-[#65E5AE]" />
+            ) : (
+              <Copy size={18} />
+            )}
+          </button>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link2, ArrowRight, Copy, CircleCheck, Check } from "lucide-react";
 
-const Form = ({fetchLinks}) => {
+const Form = ({ fetchLinks }) => {
   const [url, setUrl] = useState("");
   const [shortId, setShortId] = useState(null);
   const [error, setError] = useState(null);
@@ -89,7 +89,7 @@ const Form = ({fetchLinks}) => {
               <span className="truncate font-semibold text-green-500">
                 {shortId
                   ? `http://localhost:8000/${shortId}`
-                  : "Your shortened URL"}
+                  : "Click on generate URL"}
               </span>
 
               <button
