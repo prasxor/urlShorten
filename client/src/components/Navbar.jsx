@@ -1,9 +1,6 @@
 
 import {
   Link2,
-  LayoutGrid,
-  ChartNoAxesColumn,
-  UserRound,
 } from "lucide-react";
 
 const Navbar = () => {
