@@ -30,7 +30,12 @@ const Home = ({ links, fetchLinks }) => {
       </div> */}
 
       {/* Main Dashboard */}
-      <div className="grid grid-cols-[1.8fr_1fr] gap-6 flex-1 min-h-0">
+      <div
+        className={`grid gap-6 flex-1 min-h-0 ${
+          selectedLink ? "grid-cols-[1.8fr_1fr]" : "grid-cols-1"
+        }`}
+      >
+        {" "}
         {/* Left Column */}
         <div className="flex flex-col gap-5 min-h-0 min-w-0">
           <div className="shrink-0">
@@ -49,11 +54,16 @@ const Home = ({ links, fetchLinks }) => {
             />
           </div>
         </div>
-
         {/* Right Column */}
-        <div className="min-h-0 min-w-0">
-          <LinkDetails link={selectedLink} />
-        </div>
+        {selectedLink && (
+          <div className="min-h-0 min-w-0">
+            <LinkDetails
+              key={selectedLink._id}
+              link={selectedLink}
+              onClose={() => setSelectedId(null)}
+            />
+          </div>
+        )}
       </div>
     </main>
   );

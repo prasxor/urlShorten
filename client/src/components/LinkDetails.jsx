@@ -8,10 +8,11 @@ import {
   MonitorSmartphone,
   GlobeClock,
   Check,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 
-const LinkDetails = ({ link }) => {
+const LinkDetails = ({ link, onClose }) => {
   const [copied, setCopied] = useState(false);
 
   if (!link) {
@@ -38,6 +39,13 @@ const LinkDetails = ({ link }) => {
 
   return (
     <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl p-6 gap-5 overflow-hidden">
+      <button
+        onClick={onClose}
+        title="Close details"
+        className="cursor-pointer w-full flex items-center justify-end hover:pointer-cursor text-[#B0BDD0] hover:text-white"
+      >
+        <X size={22} />
+      </button>
       <div className="flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
           <Info size={26} className="text-[#B0BDD0]" />
@@ -142,7 +150,7 @@ const LinkDetails = ({ link }) => {
                 </div>
                 <div className=" w-full flex justify-start gap-3 items-center py-0 my-0">
                   <MonitorSmartphone />
-                  <span className="text-sm">{link._id}</span>
+                  <span className="text-sm">{visit._id}</span>
                 </div>
               </div>
             ))}
