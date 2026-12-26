@@ -26,7 +26,7 @@ const Form = ({ fetchLinks }) => {
       setUrl("");
 
       await fetchLinks();
-      console.log(typeof fetchLinks);
+      
     } catch (err) {
       setError(err.message);
     }
@@ -51,22 +51,24 @@ const Form = ({ fetchLinks }) => {
       className="bg-[#151D2B] border border-[#344258] rounded-2xl overflow-hidden"
     >
       {/* URL Input */}
-      <div className="flex items-center gap-4 p-4">
-        <div className="p-3 rounded-xl bg-[#1C2636] border border-[#344258]">
-          <Link2 size={22} />
+      <div className="shrink-0 grid grid-cols-[auto_minmax(0,1fr)] sm:flex sm:items-center gap-3 p-3 sm:p-4">
+        <div className="p-2.5 sm:p-3 rounded-xl bg-[#1C2636] border border-[#344258]">
+          <Link2 size={22} aria-hidden="true" />
         </div>
 
         <input
           type="url"
+          name="url"
+          aria-label="Long URL"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="Paste your long URL here..."
-          className="flex-1 min-w-0 bg-transparent outline-none placeholder:text-[#B0BDD0]"
+          className="w-full flex-1 min-w-0 bg-transparent text-base outline-none placeholder:text-[#B0BDD0]"
         />
 
         <button
           type="submit"
-          className="flex items-center gap-2 bg-[#0866FF] hover:bg-[#0054DB] px-5 py-3 rounded-xl font-semibold whitespace-nowrap"
+          className="col-span-2 flex justify-center items-center gap-2 bg-[#0054DB] hover:bg-[#0048C2] text-white px-5 py-3 rounded-xl font-semibold whitespace-nowrap"
         >
           Shorten URL
           <ArrowRight size={19} />
@@ -74,18 +76,18 @@ const Form = ({ fetchLinks }) => {
       </div>
 
       {/* Generated URL */}
-      <div className="min-h-16 flex items-center gap-4 px-4 py-3 border-t border-[#344258] bg-[#65E5AE]/5">
+      <div className="min-h-16 grid grid-cols-[auto_minmax(0,1fr)] dashboard:flex dashboard:items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 border-t border-[#344258] bg-[#65E5AE]/5">
         {error ? (
-          <p className="text-red-400">{error}</p>
+          <p className="col-span-2 text-red-400 break-all">{error}</p>
         ) : (
           <>
             <CircleCheck size={26} className="text-[#65E5AE] shrink-0" />
 
-            <span className="font-medium text-sm whitespace-nowrap">
+            <span className="font-medium text-sm self-center">
               Short URL Generated:
             </span>
 
-            <div className="flex flex-1 min-w-0 items-center justify-between gap-3 border border-[#344258] bg-[#0D131E] rounded-xl px-4 py-2">
+            <div className="col-span-2 flex flex-1 min-w-0 items-center justify-between gap-3 border border-[#344258] bg-[#0D131E] rounded-xl px-4 py-2">
               <span className="truncate font-semibold text-green-500">
                 {shortId
                   ? `http://localhost:8000/${shortId}`
@@ -97,22 +99,15 @@ const Form = ({ fetchLinks }) => {
                 onClick={handleCopy}
                 disabled={!shortId}
                 title={copied ? "Copied!" : "Copy URL"}
-                className="shrink-0 cursor-pointer transition-colors"
+                aria-label={copied ? "Copied!" : "Copy URL"}
+                className="shrink-0 cursor-pointer transition-colors min-h-11 min-w-11 flex items-center justify-center disabled:opacity-40"
               >
                 {copied ? (
                   <Check size={20} className="text-[#65E5AE]" />
                 ) : (
                   <Copy size={20} className="text-[#B0BDD0]" />
                 )}
-                <span
-                  className="absolute bottom-full left-1/2
-    -translate-x-1/2 mb-2 px-3 py-1.5
-    bg-[#2B3B52] text-white text-xs rounded-lg
-    whitespace-nowrap opacity-0 group-hover:opacity-100
-    transition-opacity duration-150 pointer-events-none"
-                >
-                  {copied ? "Copied!" : "Copy URL"}
-                </span>
+
               </button>
             </div>
           </>

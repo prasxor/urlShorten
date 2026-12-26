@@ -5,12 +5,12 @@ import {
 
 const Navbar = () => {
   return (
-    <nav className="h-20 w-screen border shrink-0 grid grid-cols-[1fr_auto_1fr] items-center px-12 border-b border-[#344258] bg-[#101722]">
+    <nav className="h-16 sm:h-20 w-full shrink-0 flex items-center px-4 sm:px-6 dashboard:px-12 border-b border-[#344258] bg-[#101722]">
 
       <div className="flex items-center gap-3">
-        <Link2 size={36} className="text-[#0866FF] -rotate-45" />
+        <Link2 size={30} className="text-[#0866FF] -rotate-45" />
 
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl sm:text-2xl font-bold">
           Short<span className="text-[#0866FF]">URL</span>
         </h1>
       </div>

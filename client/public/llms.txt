@@ -1,0 +1,9 @@
+# ShortURL
+
+> ShortURL is a browser-based URL shortening dashboard for creating and reviewing short links and visit activity.
+
+## Public Application
+
+The application provides a URL shortening form, a link list, summary statistics, and details for selected links. It does not publish private links or user-specific data in this file.
+
+- [ShortURL application](/): Create and manage short URLs in the browser dashboard.

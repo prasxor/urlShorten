@@ -13,7 +13,7 @@ import {
 import { useState } from "react";
 
 const LinkDetails = ({ link, onClose }) => {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(null);
 
   if (!link) {
     return (
@@ -38,18 +38,20 @@ const LinkDetails = ({ link, onClose }) => {
   }
 
   return (
-    <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl p-6 gap-5 overflow-hidden">
+    <section className="dashboard:h-full min-h-0 min-w-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl p-4 sm:p-5 dashboard:p-6 gap-4 dashboard:gap-5 dashboard:overflow-hidden">
       <button
         onClick={onClose}
         title="Close details"
-        className="cursor-pointer w-full flex items-center justify-end hover:pointer-cursor text-[#B0BDD0] hover:text-white"
+        aria-label="Close details"
+        type="button"
+        className="cursor-pointer self-end min-h-11 min-w-11 flex items-center justify-center text-[#B0BDD0] hover:text-white"
       >
         <X size={22} />
       </button>
-      <div className="flex items-center justify-between shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-3">
           <Info size={26} className="text-[#B0BDD0]" />
-          <h2 className="text-xl font-semibold">Link Details</h2>
+          <h2 className="text-lg sm:text-xl font-semibold">Link Details</h2>
         </div>
 
         <span className="bg-[#1C2636] px-3 py-2 rounded-xl text-xs">
@@ -64,15 +66,17 @@ const LinkDetails = ({ link, onClose }) => {
         <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
           <Link2 size={18} className="shrink-0" />
 
-          <span className="flex-1 truncate text-sm">
+          <span className="flex-1 min-w-0 break-all dashboard:truncate text-sm" title={`http://localhost:8000/${link.shortId}`}>
             http://localhost:8000/{link.shortId}
           </span>
 
           <button
+            type="button"
+            aria-label="Copy URL"
             onClick={() =>
               handleCopy(`http://localhost:8000/${link.shortId}`, "short")
             }
-            className="cursor-pointer shrink-0"
+            className="cursor-pointer shrink-0 min-h-11 min-w-11 flex items-center justify-center"
           >
             {copied === "short" ? (
               <Check size={18} className="text-[#65E5AE]" />
@@ -90,11 +94,13 @@ const LinkDetails = ({ link, onClose }) => {
         <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
           <Link2 size={18} />
 
-          <span className="flex-1 truncate">{link.redirectUrl}</span>
+          <span className="flex-1 min-w-0 break-all dashboard:truncate" title={link.redirectUrl}>{link.redirectUrl}</span>
 
           <button
+            type="button"
+            aria-label="Copy URL"
             onClick={() => handleCopy(link.redirectUrl, "original")}
-            className="cursor-pointer shrink-0"
+            className="cursor-pointer shrink-0 min-h-11 min-w-11 flex items-center justify-center"
           >
             {copied === "original" ? (
               <Check size={18} className="text-[#65E5AE]" />
@@ -106,8 +112,8 @@ const LinkDetails = ({ link, onClose }) => {
       </div>
 
       {/* Metadata */}
-      <div className="grid grid-cols-[1.4fr_1fr] gap-4 shrink-0">
-        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-4 rounded-xl min-w-0">
+      <div className="grid grid-cols-1 min-[380px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-2 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-3 rounded-xl min-w-0">
           <FileText size={24} className="shrink-0 text-[#B0BDD0]" />
 
           <div className="min-w-0">
@@ -116,7 +122,7 @@ const LinkDetails = ({ link, onClose }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-4 rounded-xl">
+        <div className="flex items-center gap-3 bg-[#1C2636] border border-[#344258] p-3 rounded-xl">
           <MousePointer2 size={24} className="text-[#B0BDD0]" />
 
           <div>
@@ -133,7 +139,7 @@ const LinkDetails = ({ link, onClose }) => {
           <h3 className="font-semibold">Visit History</h3>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="dashboard:flex-1 min-h-0 dashboard:overflow-y-auto">
           <div className="flex flex-col items-center gap-4 py-4 border-[#344258]">
             {/* <span className="w-2.5 h-2.5 rounded-full flex flex-col bg-[#60A5FA]" /> */}
             {link.visitedHistory.map((visit) => (
@@ -143,14 +149,14 @@ const LinkDetails = ({ link, onClose }) => {
               >
                 <div className=" w-full flex justify-start gap-3 items-center py-0 my-0">
                   {/* <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]" /> */}
-                  <GlobeClock />
+                  <GlobeClock className="shrink-0" />
                   <span className="text-sm">
                     {new Date(visit.timestamp).toLocaleString()}
                   </span>
                 </div>
                 <div className=" w-full flex justify-start gap-3 items-center py-0 my-0">
-                  <MonitorSmartphone />
-                  <span className="text-sm">{visit._id}</span>
+                  <MonitorSmartphone className="shrink-0" />
+                  <span className="text-sm break-all min-w-0">{visit._id}</span>
                 </div>
               </div>
             ))}
