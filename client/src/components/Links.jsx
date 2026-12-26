@@ -2,10 +2,10 @@ import { Link2, Search } from "lucide-react";
 
 const Links = (props) => {
   console.log(props);
-  const {links,selectedId,setSelectedId} = props
+  const { links, selectedId, setSelectedId } = props;
   console.log("setter", typeof setSelectedId);
-    console.log(typeof selectedId);
-console.log(typeof setSelectedId);
+  console.log(typeof selectedId);
+  console.log(typeof setSelectedId);
   return (
     <section className="h-full min-h-0 flex flex-col bg-[#151D2B] border border-[#344258] rounded-2xl overflow-hidden">
       {/* Fixed Heading */}
@@ -41,38 +41,42 @@ console.log(typeof setSelectedId);
           </thead>
 
           <tbody>
-            {links.map((link, index) => (
-              <tr
-                onClick={() => {setSelectedId(link._id)}}
-                key={link._id}
-                className={`bg-[#2B3B52] gap-4 rounded-2xl cursor-pointer transition-colors ${
-                  selectedId === link._id
-                    ? "bg-[#2B3B52]"
-                    : "hover:bg-[#1C2636]"
-                }`}
-              >
-                <td className="p-4">{index + 1}</td>
+            {[...links]
+              .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+              .map((link, index) => (
+                <tr
+                  onClick={() => {
+                    setSelectedId(link._id);
+                  }}
+                  key={link._id}
+                  className={`bg-[#2B3B52] gap-4 rounded-2xl cursor-pointer transition-colors ${
+                    selectedId === link._id
+                      ? "bg-[#2B3B52]"
+                      : "hover:bg-[#1C2636]"
+                  }`}
+                >
+                  <td className="p-4">{index + 1}</td>
 
-                <td className="p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="font-semibold w-20">{link.shortId}</span>
-                    {/* <Copy size={16} /> */}
-                  </div>
-                </td>
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <span className="font-semibold w-20">{link.shortId}</span>
+                      {/* <Copy size={16} /> */}
+                    </div>
+                  </td>
 
-                <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">
-                  {link.redirectUrl}
-                </td>
+                  <td className="p-4 h-auto overflow-y-scroll flex flex-wrap wrap-break-word">
+                    {link.redirectUrl}
+                  </td>
 
-                <td className="p-4 font-semibold  w-15 text-center">
-                  {link.visitedHistory.length}
-                </td>
+                  <td className="p-4 font-semibold  w-15 text-center">
+                    {link.visitedHistory.length}
+                  </td>
 
-                <td className="p-4 whitespace-nowrap  w-25 text-center">
-                  {new Date(link.createdAt).toLocaleDateString()}
-                </td>
-              </tr>
-            ))}
+                  <td className="p-4 whitespace-nowrap  w-25 text-center">
+                    {new Date(link.createdAt).toLocaleDateString()}
+                  </td>
+                </tr>
+              ))}
 
             {/* Render your remaining URL records here */}
           </tbody>

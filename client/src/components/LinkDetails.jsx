@@ -90,7 +90,7 @@ const LinkDetails = ({ link }) => {
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto">
-          <div className="flex flex-col items-center gap-4 py-4 border-b border-[#344258]">
+          <div className="flex flex-col items-center gap-4 py-4 border-[#344258]">
             {/* <span className="w-2.5 h-2.5 rounded-full flex flex-col bg-[#60A5FA]" /> */}
             {link.visitedHistory.map((visit) => (
               <div
