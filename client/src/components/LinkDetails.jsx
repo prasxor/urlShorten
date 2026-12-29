@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 const LinkDetails = ({ link, onClose }) => {
   const [copied, setCopied] = useState(null);
 
@@ -66,15 +68,15 @@ const LinkDetails = ({ link, onClose }) => {
         <div className="flex items-center gap-3 border border-[#344258] bg-[#1C2636] p-3 rounded-xl">
           <Link2 size={18} className="shrink-0" />
 
-          <span className="flex-1 min-w-0 break-all dashboard:truncate text-sm" title={`http://localhost:8000/${link.shortId}`}>
-            http://localhost:8000/{link.shortId}
+          <span className="flex-1 min-w-0 break-all dashboard:truncate text-sm" title={`${API_URL}/${link.shortId}`}>
+            {API_URL}/{link.shortId}
           </span>
 
           <button
             type="button"
             aria-label="Copy URL"
             onClick={() =>
-              handleCopy(`http://localhost:8000/${link.shortId}`, "short")
+              handleCopy(API_URL + "/" + link.shortId, "short")
             }
             className="cursor-pointer shrink-0 min-h-11 min-w-11 flex items-center justify-center"
           >

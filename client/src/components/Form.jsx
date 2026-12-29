@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link2, ArrowRight, Copy, CircleCheck, Check } from "lucide-react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 const Form = ({ fetchLinks }) => {
   const [url, setUrl] = useState("");
   const [shortId, setShortId] = useState(null);
@@ -13,7 +15,7 @@ const Form = ({ fetchLinks }) => {
     setError(null);
 
     try {
-      const res = await fetch("http://localhost:8000", {
+      const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
@@ -34,7 +36,7 @@ const Form = ({ fetchLinks }) => {
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(`http://localhost:8000/${shortId}`);
+      await navigator.clipboard.writeText(`${API_URL}/${shortId}`);
       setCopied(true);
 
       setTimeout(() => {
@@ -90,7 +92,7 @@ const Form = ({ fetchLinks }) => {
             <div className="col-span-2 flex flex-1 min-w-0 items-center justify-between gap-3 border border-[#344258] bg-[#0D131E] rounded-xl px-4 py-2">
               <span className="truncate font-semibold text-green-500">
                 {shortId
-                  ? `http://localhost:8000/${shortId}`
+                  ? `${API_URL}/${shortId}`
                   : "Click on generate URL"}
               </span>
 
